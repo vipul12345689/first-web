@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOST&FOUND — India's Lost &amp; Found Registry</title>
+
+<!-- Google Fonts: display face (Fraunces), body face (IBM Plex Sans), data face (IBM Plex Mono) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Our own stylesheet, kept completely separate from markup and logic -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="particle-bg"></canvas>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <img src="assets/logo.png" alt="LOST&FOUND logo">
+      <span class="brand-name">LOST<span class="amp">&amp;</span>FOUND</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#report">Report an item</a>
+      <a href="#browse">Browse registry</a>
+    </div>
+    <a href="#report" class="nav-cta">Report now</a>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Lost &amp; found · all states, all districts</span>
+      <h1>Lost it somewhere in India?<br><em>Someone may have already found it.</em></h1>
+      <p class="lede">LOST&amp;FOUND matches lost-item reports with found-item reports by state, district and category — a phone number is only ever shown once there's a real match.</p>
+      <div class="hero-actions">
+        <button class="btn btn-brick" id="hero-lost-btn">I lost something</button>
+        <button class="btn btn-teal" id="hero-found-btn">I found something</button>
+        <a href="#browse" class="btn btn-outline">Browse the registry</a>
+      </div>
+    </div>
+    <div>
+      <div class="ticket-hero">
+        <div class="ticket-half lost">
+          <span class="label">Lost report</span>
+          <span class="serial">AR&nbsp;44</span>
+          <span class="hole"></span>
+        </div>
+        <div class="ticket-mid"></div>
+        <div class="ticket-half found">
+          <span class="label">Found report</span>
+          <span class="serial">71&nbsp;AR</span>
+          <span class="hole"></span>
+        </div>
+      </div>
+      <p class="ticket-caption">Same state · same district · same category → the two halves match</p>
+    </div>
+  </div>
+</section>
+
+<!-------changed by me -->
+
+<!-- ============================== LIVE STATS ============================== -->
+<section class="stats-strip">
+  <div class="wrap stats-grid">
+    <div class="stat">
+      <div class="stat-number mono" id="stat-lost">0</div>
+      <div class="stat-label">Lost reports filed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number mono" id="stat-found">0</div>
+      <div class="stat-label">Found reports filed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number mono" id="stat-matched">0</div>
+      <div class="stat-label">Successful matches</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== HOW IT WORKS ============================== -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2>Three steps, in order</h2>
+      <p>The registry only works because each step depends on the last — report, match, connect.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 — REPORT</div>
+        <h3>File a report</h3>
+        <p>Say what went missing (or what you picked up), which state and district it happened in, and add a photo if you have one.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 — MATCH</div>
+        <h3>The server checks for you</h3>
+        <p>Every new report is checked against the opposite list, on the server, for the same district and category.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 — CONNECT</div>
+        <h3>Contact appears, only on a match</h3>
+        <p>No match, no phone number sent to anyone. The moment details line up, both sides get a way to reach each other.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REPORT FORM ============================== -->
+<section class="section" id="report">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Report</span>
+      <h2>File a lost or found report</h2>
+      <p>Fill in what you know. State and district narrow the search to where it actually matters.</p>
+    </div>
+
+    <div class="report-tabs">
+      <div class="rtab active lost-mode" id="tab-lost">Report Lost Item</div>
+      <div class="rtab found-mode" id="tab-found">Report Found Item</div>
+    </div>
+
+    <div class="report-card">
+
+      <!-- One shared form. The hidden "type" field tells the backend whether
+           this is a lost report or a found report - see js/app.js -->
+      <form id="report-form">
+        <input type="hidden" id="item-type" value="lost">
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="category">Object type / category</label>
+            <select id="category" required></select>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <div class="hint">Pick the closest match — this is what gets compared automatically.</div>
+          </div>
+
+          <div class="field">
+            <label for="state" id="state-label">State (where it was lost)</label>
+            <select id="state" required></select>
+          </div>
+          <div class="field">
+            <label for="district">District</label>
+            <select id="district" required></select>
+          </div>
+
+          <div class="field full">
+            <label for="description">Description</label>
+            <textarea id="description" required placeholder="Colour, brand, any identifying marks..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="reporter-name">Your name</label>
+            <input id="reporter-name" type="text" required placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="contact-number">Contact number</label>
+            <input id="contact-number" type="tel" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+          </div>
+
+          <div class="field full">
+            <label>Photo <span class="hint">(optional — helps confirm a match)</span></label>
+            <div class="photo-drop" id="photo-drop">
+              <div class="photo-preview"></div>
+              <span class="photo-label">Click to upload a photo</span>
+            </div>
+            <input type="file" accept="image/*" id="photo-input" style="display:none">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <span class="form-error" id="form-error"></span>
+          <button type="submit" class="btn btn-brick" id="submit-btn">Submit lost report</button>
+        </div>
+      </form>
+
+      <div class="result-panel" id="result-panel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BROWSE ============================== -->
+<section class="section" id="browse">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Registry</span>
+      <h2>Browse current reports</h2>
+      <p>Contact details stay hidden until a report is matched — everything else is open to browse.</p>
+    </div>
+
+    <div class="browse-tabs">
+      <div class="btab active" id="btab-lost">Lost items</div>
+      <div class="btab" id="btab-found">Found items</div>
+    </div>
+
+    <div class="filters">
+      <select id="filter-category"></select>
+      <select id="filter-state"></select>
+      <select id="filter-district"></select>
+      <input type="text" id="filter-search" placeholder="Search description...">
+    </div>
+
+    <div class="grid-cards" id="cards-container"></div>
+    <div class="loading-note" id="loading-note" style="display:none">Loading reports…</div>
+    <div class="empty-note" id="empty-note" style="display:none">No reports here yet — be the first to file one above.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">LOST&amp;FOUND is a practice project. Reports are stored in a real backend database (SQLite) running on this machine — restarting the server does NOT clear your data, but this is still a learning project, not a live public service.</div>
+    <div>Made for practice</div>
+  </div>
+</footer>
+
+<!-- Our own script, loaded last so the page markup above already exists -->
+<script src="js/particles.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
